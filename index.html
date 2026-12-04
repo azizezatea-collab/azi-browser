@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071a35">
+<title>AZI Browser</title>
+<style>
+*{box-sizing:border-box}
+body{
+margin:0;min-height:100vh;
+font-family:Arial,sans-serif;
+background:linear-gradient(145deg,#071a35,#103b65);
+color:white;display:flex;
+align-items:center;justify-content:center;
+padding:20px
+}
+.app{width:100%;max-width:600px;text-align:center}
+.logo{
+font-size:48px;font-weight:900;
+letter-spacing:4px;color:#38d9ff;
+margin-bottom:8px
+}
+.tagline{color:#c5d9ed;margin-bottom:35px}
+.search{
+display:flex;background:white;
+border-radius:18px;padding:6px;
+box-shadow:0 8px 30px #0005
+}
+input{
+flex:1;min-width:0;border:0;
+outline:0;padding:15px;
+font-size:16px;color:#10243a
+}
+button{
+border:0;border-radius:13px;
+background:#087fca;color:white;
+padding:0 19px;font-size:15px;
+font-weight:bold
+}
+.shortcuts{
+display:grid;grid-template-columns:repeat(3,1fr);
+gap:12px;margin-top:30px
+}
+.shortcut{
+background:#ffffff14;border:1px solid #ffffff22;
+border-radius:15px;padding:18px 5px;
+color:white;text-decoration:none
+}
+.shortcut span{display:block;font-size:25px;margin-bottom:8px}
+footer{margin-top:55px;color:#91b1ce;font-size:12px}
+</style>
+</head>
+<body>
+<main class="app">
+<div class="logo">AZI</div>
+<div class="tagline">Your World. One Browser.</div>
+
+<form class="search" id="searchForm">
+<input id="query" placeholder="Search or enter website..." autocomplete="off">
+<button type="submit">Search</button>
+</form>
+
+<div class="shortcuts">
+<a class="shortcut" href="https://www.google.com"><span>🔎</span>Google</a>
+<a class="shortcut" href="https://www.youtube.com"><span>▶️</span>YouTube</a>
+<a class="shortcut" href="https://www.wikipedia.org"><span>🌐</span>Wikipedia</a>
+</div>
+<footer>AZI Browser · Explore Without Limits</footer>
+</main>
+<script>
+document.getElementById("searchForm").addEventListener("submit",function(e){
+e.preventDefault();
+const q=document.getElementById("query").value.trim();
+if(!q)return;
+const url=/^https?:\/\//i.test(q)?q:
+q.includes(".")&&!q.includes(" ")? "https://"+q:
+"https://www.google.com/search?q="+encodeURIComponent(q);
+window.location.href=url;
+});
+</script>
+</body>
+</html>
